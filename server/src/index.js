@@ -15,8 +15,7 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
 
-// Routes are mounted here once implemented:
-// app.use('/api/auth', require('./routes/auth'));
+app.use('/api/auth', require('./routes/auth'));
 // app.use('/api/posts', require('./routes/posts'));
 
 // Final error handler: every error is returned as { message }.
