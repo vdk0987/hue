@@ -360,3 +360,207 @@ body {
   width: auto;
   padding: 10px 24px;
 }
+
+/* ---------- Feed: mood filter, statuses ---------- */
+
+.mood-filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 2px;
+  overflow-x: auto; /* horizontally scrollable on narrow screens */
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip.active {
+  color: #FFFFFF;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.feed-status,
+.feed-empty,
+.feed-end {
+  margin: 24px 0;
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.feed-end {
+  margin: 16px 0 8px;
+}
+
+.feed-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.feed-error .error {
+  margin: 0;
+}
+
+.retry-btn {
+  flex-shrink: 0;
+  width: auto;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.load-more-btn {
+  display: block;
+  width: auto;
+  margin: 4px auto 16px;
+  padding: 10px 22px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Post card ---------- */
+
+.post-card {
+  margin-bottom: 16px;
+  padding: 14px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.07);
+}
+
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  border-radius: 50%;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.post-username {
+  font-size: 15px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-time {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mood-chip {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.post-text {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Text-only post body: the signature mood gradient block. */
+.post-gradient {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 24px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 14px;
+}
+
+.post-foot {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.post-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: none;
+  border-radius: 999px;
+}
+
+/* Placeholder buttons stay visually idle until they gain real actions. */
+.post-action:disabled {
+  opacity: 1;
+  cursor: default;
+}
