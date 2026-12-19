@@ -446,6 +446,12 @@ body {
   background: var(--card);
   border-radius: var(--radius);
   box-shadow: 0 8px 24px rgba(31, 27, 22, 0.07);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(31, 27, 22, 0.1);
 }
 
 .post-head {
@@ -510,6 +516,7 @@ body {
 .post-image {
   display: block;
   width: 100%;
+  max-width: 100%;
   max-height: 480px;
   object-fit: cover;
   border-radius: 14px;
@@ -557,10 +564,146 @@ body {
   background: var(--bg);
   border: none;
   border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.1s ease;
 }
 
-/* Placeholder buttons stay visually idle until they gain real actions. */
-.post-action:disabled {
-  opacity: 1;
+/* The filled heart turns coral once the current user likes the post. */
+.post-action.liked {
+  color: var(--accent);
+}
+
+/* Applied for 300ms after liking, then removed by the component. */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.post-action.pop {
+  animation: pop 0.3s ease;
+}
+
+.liked-by {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Comments ---------- */
+
+.comments {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comment {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.comment-user {
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+.comment-time {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.view-comments {
+  margin: 0 0 8px;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.view-comments:hover {
+  text-decoration: underline;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.comment-input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink inside the row on narrow screens */
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  outline: none;
+}
+
+.comment-input::placeholder {
+  color: var(--muted);
+}
+
+.comment-send {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.comment-send:disabled {
+  opacity: 0.6;
   cursor: default;
+}
+
+.comment-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+/* ---------- Polish ---------- */
+
+/* Press feedback for every button. */
+button:active {
+  transform: scale(0.97);
+}
+
+/* Keep keyboard focus visible on all interactive controls. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
