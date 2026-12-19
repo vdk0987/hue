@@ -145,3 +145,77 @@ body {
 .auth-switch a:hover {
   text-decoration: underline;
 }
+
+/* ---------- Layout & top bar ---------- */
+
+/* Centered single column shared by feed content. */
+.column {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10; /* stays above scrolled cards */
+  height: 56px;
+  background: var(--card); /* white */
+  border-bottom: 1px solid var(--line);
+}
+
+/* Same max-width and centering as .column so the logo lines up with feed content. */
+.topbar-inner {
+  max-width: 600px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0; /* lets a long username truncate instead of pushing row items out */
+}
+
+.topbar-username {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.streak-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #B45309; /* dark orange text keeps contrast on the light orange pill */
+  background: #FFE8D1; /* light orange */
+  border-radius: 999px;
+}
+
+.link-btn {
+  flex-shrink: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}

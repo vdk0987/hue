@@ -1,3 +1,10 @@
+import TopBar from '../components/TopBar';
+
 export default function Feed() {
-  return <h1>Feed</h1>;
+  return (
+    <>
+      <TopBar />
+      <main className="column">placeholder</main>
+    </>
+  );
 }
