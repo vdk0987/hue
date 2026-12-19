@@ -16,7 +16,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', require('./routes/auth'));
-// app.use('/api/posts', require('./routes/posts'));
+app.use('/api/posts', require('./routes/posts'));
 
 // Final error handler: every error is returned as { message }.
 app.use((err, req, res, next) => {
