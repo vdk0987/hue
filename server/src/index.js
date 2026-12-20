@@ -7,7 +7,9 @@ const connectDB = require('./config/db');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// Browsers send Origin without a trailing slash, so normalize CLIENT_URL the same way.
+const clientUrl = process.env.CLIENT_URL?.replace(/\/$/, '');
+app.use(cors({ origin: clientUrl }));
 // 2mb limit allows compressed JPEG data URLs (max 450000 chars) plus overhead.
 app.use(express.json({ limit: '2mb' }));
 
